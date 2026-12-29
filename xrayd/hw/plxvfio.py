@@ -22,7 +22,7 @@ class Log:
         print(line, flush=True); self.f.write(line + '\n'); self.f.flush(); os.fsync(self.f.fileno())
 
 class PlxCard:
-    def __init__(self, bdf='0000:03:04.0', log=None):
+    def __init__(self, bdf='0000:01:00.0', log=None):
         self.log = log or (lambda *a: None)
         grp = os.path.basename(os.readlink(f'/sys/bus/pci/devices/{bdf}/iommu_group'))
         self.container = os.open('/dev/vfio/vfio', os.O_RDWR)
@@ -87,8 +87,8 @@ class PlxCard:
         self.w32(CNTRL, c & ~(1 << 29)); time.sleep(0.05)
 
     # DMA buffer
-    FRAME_BYTES = 0xC00000      # 2048 x 3072 x 2
-    DESC_OFFSET = 0xC00000      # scatter-gather descriptors live in the page after the frame
+    FRAME_BYTES = 0x800000      # 2048 x 2048 x 2
+    DESC_OFFSET = 0x800000      # scatter-gather descriptors live in the page after the frame
 
     def alloc_dma(self, size=0xC01000, iova=0x10000000):
         self.dma = mmap.mmap(-1, size, flags=mmap.MAP_SHARED | mmap.MAP_ANONYMOUS)

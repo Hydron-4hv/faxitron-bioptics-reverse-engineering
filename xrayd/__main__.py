@@ -5,6 +5,7 @@ from .api import create_app
 
 def main():
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s: %(message)s')
+    logging.getLogger('xrayd.controller').setLevel(logging.DEBUG)
     cfg = config.load()
     uvicorn.run(create_app(cfg), host=cfg.host, port=cfg.port, log_level='info', access_log=False)
 

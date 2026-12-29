@@ -22,7 +22,7 @@ class Imaging:
             gain, defects, meta = c
             self.info = {'source': 'xrayd', **{k: v for k, v in meta.items() if k != 'beams'}}
         else:
-            gain, defects = np.ones((2048, 3072), np.float32), np.zeros((2048, 3072), bool)
+            gain, defects = np.ones((2048, 2048), np.float32), np.zeros((2048, 2048), bool)
             self.info = {'source': 'none: run a flat calibration (POST /calibration/flat)'}
         self.cal = types.SimpleNamespace(gain=gain, defects=defects)
         log.info('calibration: %s', self.info)

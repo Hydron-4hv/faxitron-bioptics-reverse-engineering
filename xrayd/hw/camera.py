@@ -5,7 +5,7 @@ from .plxvfio import PlxCard
 from .decode import decode
 
 log = logging.getLogger('xrayd.camera')
-BLOCKS = [(0, 0x7FFFFB), (0x7FFFFC, 0x400004)]   # two blocks: the 9056 DMA size register is 23 bits
+BLOCKS = [(0, 0x7FFFFB), (0x7FFFFC, 0x000004)]   # two blocks: the 9056 DMA size register is 23 bits
 
 # Camera-head init: command words on 0x4C, each followed by strobes ~16 ms apart and an acknowledge
 # read of 0x1C. Darks come out the same without them, but the sensor only records X-rays reliably
@@ -17,7 +17,7 @@ class DetectorError(RuntimeError):
 
 class Detector:
     """Owns the PLX card for the life of the process. Not thread-safe: callers hold a lock."""
-    def __init__(self, bdf='0000:03:04.0', use_sgl=True):
+    def __init__(self, bdf='0000:01:00.0', use_sgl=True):
         self.card = PlxCard(bdf, log=lambda *a: log.info(' '.join(map(str, a))))
         self.card.alloc_dma()
         self.use_sgl = use_sgl

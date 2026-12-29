@@ -20,16 +20,16 @@ import configparser, re
 from dataclasses import dataclass, field
 import numpy as np
 
-H, W = 2048, 3072
+H, W = 2048, 2048
 MOD_H, MOD_W = 1024, 512
-ROWS, COLS = 2, 6
+ROWS, COLS = 2, 4
 DETECTOR_MAX = 16319                 # largest decoded value: (0x7F7F & 0x7FFF) >> 1
 
 
 # ----------------------------------------------------------------- config
 @dataclass
 class SensorGeometry:
-    row_shifts: list = field(default_factory=lambda: [-1] * 6 + [1, 0, 0, 0, 0, 0])
+    row_shifts: list = field(default_factory=lambda: [-1] * 4 + [1, 0, 0, 0])
     col_shifts: list = field(default_factory=lambda: [-5, -3, -1, 1, 3, 5] * 2)
     bank2_vflip: bool = True
     stitch: list = field(default_factory=list)   # (kind, x0, x1, y0, y1)
