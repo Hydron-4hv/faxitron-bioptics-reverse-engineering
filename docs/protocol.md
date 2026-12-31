@@ -98,6 +98,6 @@ The values come from the `Bioptics.cfg` factory file that ships on each machine;
 
 - **Bank 2 flip:** raw rows 1024–2047 are read out upside down.
 - **Module shifts:** each module is shifted by `ModuleColumnShifts` / `ModuleRowShifts`.
-- **Stitch map:** `[Camera Stich Map]` entries are in raw sensor coordinates, as `col_start col_end row_start row_end type`.
+- **Stitch map:** `[Camera Stich Map]` entries are in output coordinates (after the bank 2 flip and module shifts), as `col_start col_end row_start row_end type`.
 
 `xrayd/pipeline.py` applies all of this.

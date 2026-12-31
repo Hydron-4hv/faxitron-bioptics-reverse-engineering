@@ -77,7 +77,7 @@ def to_output_geometry(img: np.ndarray, geo: SensorGeometry, fill=np.nan) -> tup
 
 
 def stitch_mask(geo: SensorGeometry) -> np.ndarray:
-    """Stitch-map entries are in RAW sensor coordinates (before bank-2 flip and module shifts)."""
+    """Stitch-map entries are in OUTPUT coordinates (after bank-2 flip and module shifts)."""
     m = np.zeros((H, W), bool)
     for kind, x0, x1, y0, y1 in geo.stitch:
         m[max(0, y0):min(H, y1 + 1), max(0, x0):min(W, x1 + 1)] = True
@@ -187,9 +187,9 @@ def process(raw: np.ndarray, dark: np.ndarray, cal: Calibration, geo: SensorGeom
     if c is not None:                                   # saturated pixels saw at least the open beam:
         x = np.minimum(x, c)                            # clamp to one level, don't inpaint (inpainting
                                                         # large clipped areas paints streaks across the image)
-    x = np.where(cal.defects | stitch_mask(geo), np.nan, x)
+    x = np.where(cal.defects, np.nan, x)
     img, valid = to_output_geometry(x, geo)
-    bad = ~valid | ~np.isfinite(img)
+    bad = ~valid | ~np.isfinite(img) | stitch_mask(geo)      # stitch map is in output coords
     img = inpaint_lines(img, bad)
     if despeckle_k:
         img = despeckle(img, despeckle_k)
